@@ -1,0 +1,577 @@
+<!DOCTYPE html> 
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fitsa Store - Butik Elegan</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* GLOBAL STYLES */
+    * { box-sizing: border-box; }
+    
+    body { 
+      margin: 0; 
+      /* Font dasar modern, bersih */
+      font-family: 'Poppins', sans-serif;
+      /* BACKGROUND BARU: Efek gradien elegan nan lembut (Earth Tone) */
+      background-color: #fdfbf7; 
+      background-image: 
+        radial-gradient(at 15% 15%, rgba(211, 196, 183, 0.4) 0px, transparent 50%),
+        radial-gradient(at 85% 5%, rgba(244, 236, 230, 0.6) 0px, transparent 50%),
+        radial-gradient(at 90% 85%, rgba(220, 202, 185, 0.5) 0px, transparent 50%),
+        radial-gradient(at 10% 90%, rgba(244, 236, 230, 0.5) 0px, transparent 50%);
+      background-attachment: fixed; 
+      color: #4a3b32; 
+      padding-bottom: 70px; 
+      min-height: 100vh;
+    }
+    
+    /* THEME COLOR (Coklat Elegan / Earth Tone) */
+    :root {
+      --primary: #8B5A2B; 
+      --primary-hover: #6E4520; 
+      --gold: #d4af37;
+      --bg-light: #f4ece6; 
+    }
+
+    /* Font Khusus Judul & Nama Toko */
+    h1, h2, h3, .logo { font-family: 'Playfair Display', serif; }
+
+    /* FLOATING HEADER (Navigasi) - Lebih bawah & elegan */
+    header { 
+      background-color: rgba(139, 90, 43, 0.85); 
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 15px 30px; 
+      display: flex; 
+      align-items: center; 
+      justify-content: space-between; 
+      position: sticky; 
+      top: 20px; /* Diturunkan dari atas layar */
+      width: 95%;
+      max-width: 1200px;
+      margin: 0 auto;
+      border-radius: 50px; /* Bentuk kapsul elegan */
+      z-index: 1000; 
+      box-shadow: 0 10px 30px rgba(139, 90, 43, 0.2); 
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .logo { color: white; font-size: 26px; font-weight: bold; text-decoration: none; display: flex; align-items: center; gap: 10px; letter-spacing: 1px;}
+    .search-bar { flex: 1; margin: 0 20px; display: flex; }
+    .search-bar input { width: 100%; padding: 12px 20px; border: none; border-radius: 30px; outline: none; background: rgba(255,255,255,0.9); font-family: 'Poppins', sans-serif; transition: 0.3s;}
+    .search-bar input:focus { background: #fff; box-shadow: 0 0 10px rgba(255,255,255,0.5); }
+    .cart-icon { color: white; font-size: 24px; cursor: pointer; position: relative; padding: 5px;}
+    .cart-badge { position: absolute; top: -2px; right: -8px; background: white; color: var(--primary); font-size: 12px; font-weight: bold; padding: 2px 6px; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+
+    /* HERO SECTION (Kop Toko Estetik) */
+    .hero {
+      text-align: center;
+      padding: 80px 20px 40px 20px; /* Memberi ruang agar header floating terlihat cantik */
+      margin-top: -20px; /* Menarik background sedikit ke atas di bawah header */
+      margin-bottom: 20px;
+      background: radial-gradient(circle at center, rgba(211, 196, 183, 0.3) 0%, transparent 70%);
+    }
+    .hero-title {
+      font-size: 4rem; /* Ukuran besar estetik */
+      color: var(--primary);
+      margin: 0;
+      letter-spacing: 3px;
+      font-weight: 600;
+      text-shadow: 2px 2px 10px rgba(139, 90, 43, 0.1);
+    }
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: #7a6859;
+      margin-top: 10px;
+      font-weight: 300;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* PRODUCT GRID */
+    .container { max-width: 1200px; margin: 20px auto; padding: 0 15px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+    .card { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(5px); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(139, 90, 43, 0.08); cursor: pointer; transition: 0.3s; border: 1px solid rgba(255,255,255,0.5); }
+    .card:hover { border-color: var(--primary); transform: translateY(-5px); box-shadow: 0 10px 25px rgba(139, 90, 43, 0.15); }
+    .card img { width: 100%; height: 280px; object-fit: cover; }
+    .card-info { padding: 15px; background: transparent; }
+    .card-title { font-size: 15px; margin: 0 0 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: #333; font-weight: 600; }
+    .card-price { color: var(--primary); font-size: 18px; font-weight: bold; margin: 0; }
+    .card-rating { font-size: 12px; color: #888; margin-top: 8px; display: flex; align-items: center; gap: 5px; }
+
+    /* STORE LOCATION SECTION */
+    .store-location { max-width: 1200px; margin: 60px auto 40px auto; padding: 0 15px; }
+    .store-location h2 { color: var(--primary); border-bottom: 2px solid var(--bg-light); padding-bottom: 10px; margin-bottom: 25px; text-align: center;}
+    .store-card { display: flex; flex-wrap: wrap; gap: 20px; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(5px); padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(139, 90, 43, 0.08); border: 1px solid rgba(255,255,255,0.5); }
+    .store-info { flex: 1; min-width: 250px; }
+    .store-info p { margin-bottom: 10px; line-height: 1.6; }
+    .store-map { flex: 1; min-width: 300px; }
+    .store-map iframe { width: 100%; height: 250px; border: none; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+
+    /* MODAL (Popup) STYLES */
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); display: none; justify-content: center; align-items: center; z-index: 2000; }
+    .modal { background: white; width: 90%; max-width: 500px; border-radius: 16px; overflow: hidden; position: relative; max-height: 90vh; overflow-y: auto; box-shadow: 0 15px 40px rgba(0,0,0,0.2); }
+    .close-btn { position: absolute; top: 15px; right: 15px; font-size: 24px; cursor: pointer; background: rgba(255,255,255,0.9); border-radius: 50%; width: 35px; height: 35px; text-align: center; line-height: 35px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); transition: 0.2s; color: #555;}
+    .close-btn:hover { background: var(--primary); color: white; transform: rotate(90deg);}
+    
+    /* PRODUCT POPUP */
+    .prod-popup-img { width: 100%; height: 350px; object-fit: cover; }
+    .prod-popup-body { padding: 25px; }
+    .prod-popup-price { color: var(--primary); font-size: 26px; font-weight: bold; margin: 15px 0; }
+    .sizes { display: flex; gap: 10px; margin: 15px 0; }
+    .size-btn { border: 1px solid #d3c4b7; background: white; padding: 10px 18px; cursor: pointer; border-radius: 8px; transition: 0.3s; color: #555; font-family: 'Poppins', sans-serif;}
+    .size-btn.active { border-color: var(--primary); color: white; background: var(--primary); font-weight: bold; box-shadow: 0 4px 10px rgba(139, 90, 43, 0.3); }
+    
+    /* STAR RATING */
+    .star-container { font-size: 24px; color: #ddd; cursor: pointer; margin-bottom: 15px; }
+    .star-container span { transition: color 0.2s; }
+    .star-container span.active { color: var(--gold); text-shadow: 0 0 5px rgba(212, 175, 55, 0.4); }
+
+    /* BUTTONS */
+    .btn { display: block; width: 100%; padding: 14px; background: var(--primary); color: white; text-align: center; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 16px; transition: 0.3s; font-family: 'Poppins', sans-serif; box-shadow: 0 4px 15px rgba(139, 90, 43, 0.2); }
+    .btn:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(139, 90, 43, 0.3); }
+    .btn-outline { background: white; color: var(--primary); border: 1px solid var(--primary); box-shadow: none; }
+    .btn-outline:hover { background: var(--bg-light); transform: none;}
+
+    /* CART & CHECKOUT */
+    .cart-item { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--bg-light); padding: 15px 0; }
+    .cart-item-info h4 { margin: 0 0 5px; font-size: 15px; color: #333; font-weight: 600;}
+    .voucher-box { display: flex; gap: 10px; margin: 20px 0; }
+    .voucher-box input { flex: 1; padding: 12px; border: 1px solid #d3c4b7; border-radius: 8px; outline: none; transition: 0.3s; font-family: 'Poppins', sans-serif;}
+    .voucher-box input:focus { border-color: var(--primary); box-shadow: 0 0 8px rgba(139, 90, 43, 0.2); }
+    .total-price { font-size: 22px; font-weight: bold; text-align: right; margin: 20px 0; color: var(--primary); }
+
+    /* MAPS & FORMS */
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; margin-bottom: 8px; font-size: 13px; color: #555; font-weight: 600; }
+    .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px; border: 1px solid #d3c4b7; border-radius: 8px; outline: none; background: #faf9f7; transition: 0.3s; font-family: 'Poppins', sans-serif;}
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--primary); box-shadow: 0 0 8px rgba(139, 90, 43, 0.2); background: #fff; }
+    #mapFrame { width: 100%; height: 200px; border: none; border-radius: 8px; margin-top: 10px; display: none; }
+    .btn-gps { background: var(--bg-light); color: var(--primary); border: 1px solid var(--primary); padding: 12px; border-radius: 8px; cursor: pointer; width: 100%; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; transition: 0.3s; }
+    .btn-gps:hover { background: #e8dbd1; }
+
+    /* QRIS */
+    .qris-container { text-align: center; display: none; padding: 20px; background: #fff; border: 2px dashed var(--primary); border-radius: 12px; margin-bottom: 20px; }
+    .qris-container img { width: 160px; height: 160px; margin: 10px 0; }
+
+    /* TRACKING */
+    .tracking-container { padding: 40px 30px; text-align: center; }
+    .step-container { display: flex; justify-content: space-between; position: relative; margin: 40px 0; }
+    .step-container::before { content: ''; position: absolute; top: 18px; left: 10%; right: 10%; height: 3px; background: #e0d5ce; z-index: 1; }
+    .step { position: relative; z-index: 2; width: 30%; }
+    .step-icon { width: 40px; height: 40px; background: #e0d5ce; border-radius: 50%; line-height: 40px; margin: 0 auto 10px; color: white; font-weight: bold; box-shadow: 0 2px 5px rgba(0,0,0,0.1); font-size: 16px;}
+    .step.active .step-icon { background: var(--primary); box-shadow: 0 0 15px rgba(139, 90, 43, 0.4); }
+    .step p { margin: 0; font-size: 14px; color: #555; font-weight: 600; }
+
+  </style>
+</head>
+<body>
+     <h1>Fitsa Butik </h1>
+	 <p>Selamat Datang Ditoko Kami</p>
+</body>
+</html>
+
+<header>
+  <a href="#" class="logo">🛍️ Fitsa</a>
+  <div class="search-bar">
+    <input type="text" placeholder="Cari koleksi elegan...">
+  </div>
+  <div class="cart-icon" onclick="openCart()">
+    🛒 <span class="cart-badge" id="cartCount">0</span>
+  </div>
+</header>
+
+<div class="hero">
+  <h1 class="hero-title">Fitsa Butik</h1>
+  <p class="hero-subtitle">Koleksi Busana Premium & Elegan</p>
+</div>
+
+<div class="container" id="productGrid">
+  </div>
+
+<div class="store-location">
+  <h2>📍 Lokasi Butik Kami</h2>
+  <div class="store-card">
+    <div class="store-info">
+      <h3 style="margin-top: 0; color: var(--primary);">Kunjungi Fitsa Store</h3>
+      <p><strong>Alamat:</strong> Jl. Raya Coklat Elegan No. 12, Jakarta Selatan, DKI Jakarta</p>
+      <p><strong>Jam Operasional:</strong><br>Senin - Minggu (09:00 - 20:00 WIB)</p>
+      <p><strong>Layanan Pelanggan (WA):</strong> 6282299384745</p>
+      <p style="font-size: 14px; color: #666; margin-top: 15px;">Silakan mampir ke butik kami untuk melihat dan mencoba langsung koleksi pakaian eksklusif kami.</p>
+    </div>
+    <div class="store-map">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126920.24083321587!2d106.74971842911928!3d-6.229746499999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3e945e34b9d%3A0x100c5e82dd4b820!2sJakarta%20Selatan%2C%20Kota%20Jakarta%20Selatan%2C%20Daerah%20Khusus%20Ibukota%20Jakarta!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="productModal">
+  <div class="modal">
+    <div class="close-btn" onclick="closeModal('productModal')">×</div>
+    <img src="" id="popupImg" class="prod-popup-img">
+    <div class="prod-popup-body">
+      <h3 id="popupTitle" style="margin:0; color: var(--primary); font-family: 'Playfair Display', serif; font-size: 24px;">Nama Produk</h3>
+      
+      <div class="star-container" id="starRating">
+        <span onclick="setRating(1)">★</span>
+        <span onclick="setRating(2)">★</span>
+        <span onclick="setRating(3)">★</span>
+        <span onclick="setRating(4)">★</span>
+        <span onclick="setRating(5)">★</span>
+      </div>
+      <p style="font-size: 12px; color: #888; margin-top:-10px;">(Klik bintang untuk menyimpan penilaian)</p>
+
+      <div class="prod-popup-price" id="popupPrice">Rp 0</div>
+      
+      <p style="margin-bottom: 8px; font-weight: 600; color: #555; font-size: 14px;">Pilih Ukuran:</p>
+      <div class="sizes" id="popupSizes">
+        <button class="size-btn" onclick="selectSize(this, 'S')">S</button>
+        <button class="size-btn" onclick="selectSize(this, 'M')">M</button>
+        <button class="size-btn" onclick="selectSize(this, 'L')">L</button>
+        <button class="size-btn" onclick="selectSize(this, 'XL')">XL</button>
+      </div>
+
+      <button class="btn" style="margin-top: 20px;" onclick="addToCart()">Masukkan Keranjang</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="cartModal">
+  <div class="modal" style="padding: 30px;">
+    <div class="close-btn" onclick="closeModal('cartModal')" style="top:15px; right:15px;">×</div>
+    <h2 style="margin-top: 0; color: var(--primary); border-bottom: 2px solid var(--bg-light); padding-bottom: 15px; font-family: 'Playfair Display', serif;">Keranjang Saya</h2>
+    
+    <div id="cartItems"></div>
+    
+    <div class="voucher-box">
+      <input type="text" id="voucherCode" placeholder="Kode voucher (Coba: DISKON10)">
+      <button class="btn" style="width: auto; padding: 12px 20px;" onclick="applyVoucher()">Gunakan</button>
+    </div>
+    
+    <div class="total-price">Total: <span id="cartTotal">Rp 0</span></div>
+    
+    <hr style="border: 0; border-top: 1px solid var(--bg-light); margin: 25px 0;">
+
+    <h3 style="margin-top: 0; color: var(--primary); font-family: 'Playfair Display', serif;">Pengiriman & Pembayaran</h3>
+    
+    <button class="btn-gps" onclick="getLocation()">📍 Gunakan Lokasi GPS Anda Saat Ini</button>
+    <iframe id="mapFrame" src=""></iframe>
+
+    <div class="form-group">
+      <label>Nama Penerima</label>
+      <input type="text" id="custName" placeholder="Nama Lengkap">
+    </div>
+    <div class="form-group">
+      <label>Nomor WhatsApp</label>
+      <input type="number" id="custWa" placeholder="08...">
+    </div>
+    <div class="form-group">
+      <label>Alamat Pengiriman</label>
+      <textarea id="custAddress" rows="3" placeholder="Alamat lengkap tujuan pengiriman..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Metode Pembayaran</label>
+      <select id="paymentMethod" onchange="toggleQRIS()">
+        <option value="Transfer Bank">Transfer Bank</option>
+        <option value="QRIS">QRIS</option>
+        <option value="COD">COD (Bayar di Tempat)</option>
+      </select>
+    </div>
+
+    <div class="qris-container" id="qrisBox">
+      <p style="font-size: 15px; font-weight: bold; margin-top:0; color: var(--primary);">Scan QRIS Fitsa Store</p>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg" alt="QRIS Fitsa Store">
+      <p style="font-size: 12px; color: #666;">Simpan gambar ini atau scan menggunakan e-Wallet Anda.</p>
+    </div>
+
+    <button class="btn" style="margin-top: 10px;" onclick="processCheckout()">Buat Pesanan & Pesan ke WA 💬</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="trackingModal">
+  <div class="modal tracking-container">
+    <h2 style="color: var(--primary); font-family: 'Playfair Display', serif;">Pesanan Berhasil!</h2>
+    <p>Terima kasih, pesanan Anda sedang kami proses.</p>
+    
+    <div class="step-container">
+      <div class="step active">
+        <div class="step-icon">1</div>
+        <p>Diproses</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">2</div>
+        <p>Dikirim</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">3</div>
+        <p>Selesai</p>
+      </div>
+    </div>
+    
+    <p style="font-size: 13px; color: #666; background: var(--bg-light); padding: 15px; border-radius: 8px;">Mengalihkan ke WhatsApp untuk konfirmasi detail pesanan...</p>
+    <button class="btn btn-outline" style="margin-top: 25px;" onclick="closeModal('trackingModal'); resetApp();">Tutup Halaman Ini</button>
+  </div>
+</div>
+
+<script>
+  // --- DATA PRODUK ---
+  const products = [
+    { id: 1, name: "Dress Cantik Elegan", price: 300000, img: "https://down-id.img.susercontent.com/file/id-11134207-8224z-mir1kqgzflza03.webp" },
+    { id: 2, name: "Baju Gamis Premium", price: 270000, img: "https://i.pinimg.com/736x/fd/00/a3/fd00a3c70b9ccf312e2e1ecfcecef956.jpg" },
+    { id: 3, name: "Outfit Couple lebaran", price: 750000, img: "https://i.pinimg.com/1200x/a2/79/8f/a2798f0bd33c8fe240c005b98ad68e47.jpg" },
+    { id: 4, name: "Blouse Cewek Casual", price: 250000, img: "https://i.pinimg.com/736x/5c/f3/0d/5cf30db04dc3099120e100dd34916ab4.jpg" },
+    { id: 5, name: "Rok satin silk premium", price: 180000, img: "https://i.pinimg.com/736x/30/cb/1d/30cb1d408cf98d0f524d33116e4c9f48.jpg" },
+    { id: 6, name: "KEBAYA KEKINIAN", price: 500000, img: "https://i.pinimg.com/736x/c5/15/de/c515debd61e4765c43dda263a8ce1dde.jpg" },
+    { id: 7, name: "jamila Humaira new", price: 340000, img: "https://i.pinimg.com/1200x/03/a9/2e/03a92e0eba2b9b9892ae83483ae0c26e.jpg" },
+    { id: 8, name: "SENNA BLOUSE JEANS", price: 330000, img: "https://i.pinimg.com/736x/0e/d4/66/0ed46623e8f7ac9a354c79d0417f5333.jpg" },
+    { id: 9, name: "Tunik bordir lace ", price: 375000, img: "https://i.pinimg.com/736x/70/60/59/706059ed925de4fd22948b096c79ab95.jpg" },
+    { id: 10, name: "Kemaja geulis new ", price: 340000, img: "https://i.pinimg.com/1200x/a9/30/b3/a930b3a66cda67258d66021003ed2bc8.jpg" },
+    { id: 11, name: "Kurung Melayu ", price: 340000, img: "https://i.pinimg.com/736x/49/6e/ec/496eecd00257194a488dfa3a1c2123e0.jpg" },
+    { id: 12, name: "Mukena", price: 400000, img: "https://i.pinimg.com/736x/a1/bc/cc/a1bccc386f035c307997527f5a7bafad.jpg" },
+    { id: 13, name: "Mukena Santorini Silk  ", price: 300000, img: "https://i.pinimg.com/1200x/d6/10/3c/d6103c7bf27bfb595dffb0c7d756c286.jpg" },
+    { id: 14, name: "JENS Cewek ", price: 320000, img: "https://i.pinimg.com/736x/4c/c5/a9/4cc5a9b4820dea24a72c2c8aa4fd55f1.jpg" },
+    { id: 15, name: "CUTBRAY  ", price: 350000, img: "https://i.pinimg.com/736x/ab/03/83/ab0383fa9a044e699e57aae3fbe8b08b.jpg" },
+	{ id: 16, name: "kulot premium ", price: 250000, img: "https://i.pinimg.com/736x/dc/0c/5a/dc0c5a9ea8879a5aabe0f0be4483cd5d.jpg" },
+
+  ];
+
+  let cart = JSON.parse(localStorage.getItem('fitsaCart')) || [];
+  let currentProduct = null;
+  let selectedSize = '';
+  let discountPercentage = 0;
+
+  // --- INISIALISASI ---
+  function init() {
+    renderProducts();
+    updateCartCount();
+  }
+
+  // --- RENDER PRODUK KE GRID ---
+  function renderProducts() {
+    const grid = document.getElementById('productGrid');
+    grid.innerHTML = '';
+    
+    products.forEach(p => {
+      let savedRating = localStorage.getItem(`rating_${p.id}`) || 0;
+      let starsHtml = '⭐'.repeat(savedRating) + '☆'.repeat(5 - savedRating);
+
+      grid.innerHTML += `
+        <div class="card" onclick="openProduct(${p.id})">
+          <img src="${p.img}" alt="${p.name}">
+          <div class="card-info">
+            <h3 class="card-title">${p.name}</h3>
+            <p class="card-price">Rp ${p.price.toLocaleString('id-ID')}</p>
+            <div class="card-rating">${starsHtml} (${savedRating > 0 ? savedRating : 'Belum ada'} Penilaian)</div>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  // --- FITUR POPUP PRODUK & RATING ---
+  function openProduct(id) {
+    currentProduct = products.find(p => p.id === id);
+    document.getElementById('popupImg').src = currentProduct.img;
+    document.getElementById('popupTitle').innerText = currentProduct.name;
+    document.getElementById('popupPrice').innerText = 'Rp ' + currentProduct.price.toLocaleString('id-ID');
+    
+    selectedSize = '';
+    document.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active'));
+
+    let savedRating = localStorage.getItem(`rating_${currentProduct.id}`) || 0;
+    renderStars(savedRating);
+
+    document.getElementById('productModal').style.display = 'flex';
+  }
+
+  function selectSize(element, size) {
+    document.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active'));
+    element.classList.add('active');
+    selectedSize = size;
+  }
+
+  function renderStars(rating) {
+    const stars = document.getElementById('starRating').children;
+    for(let i=0; i<5; i++) {
+      if(i < rating) stars[i].classList.add('active');
+      else stars[i].classList.remove('active');
+    }
+  }
+
+  function setRating(rating) {
+    if(!currentProduct) return;
+    localStorage.setItem(`rating_${currentProduct.id}`, rating);
+    renderStars(rating);
+    renderProducts(); 
+  }
+
+  // --- FITUR KERANJANG ---
+  function addToCart() {
+    if(!selectedSize) { alert('Silakan pilih ukuran terlebih dahulu!'); return; }
+    
+    cart.push({ ...currentProduct, size: selectedSize });
+    localStorage.setItem('fitsaCart', JSON.stringify(cart));
+    updateCartCount();
+    closeModal('productModal');
+    alert('Produk ditambahkan ke keranjang 🛒');
+  }
+
+  function updateCartCount() {
+    document.getElementById('cartCount').innerText = cart.length;
+  }
+
+  function openCart() {
+    renderCart();
+    document.getElementById('cartModal').style.display = 'flex';
+  }
+
+  function renderCart() {
+    const cartItemsDiv = document.getElementById('cartItems');
+    cartItemsDiv.innerHTML = '';
+    let subtotal = 0;
+
+    if(cart.length === 0) {
+      cartItemsDiv.innerHTML = '<p style="text-align:center; color:#888; padding: 20px;">Keranjang belanja Anda kosong.</p>';
+    } else {
+      cart.forEach((item, index) => {
+        subtotal += item.price;
+        cartItemsDiv.innerHTML += `
+          <div class="cart-item">
+            <div class="cart-item-info">
+              <h4>${item.name}</h4>
+              <span style="font-size:12px; color:#888;">Ukuran: ${item.size}</span>
+            </div>
+            <div>
+              <span style="color:var(--primary); font-weight:bold;">Rp ${item.price.toLocaleString('id-ID')}</span>
+              <button onclick="removeFromCart(${index})" style="background:none; border:none; color:#c0392b; cursor:pointer; font-size:18px; margin-left:10px;">❌</button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    let totalAfterDiscount = subtotal - (subtotal * discountPercentage);
+    document.getElementById('cartTotal').innerText = `Rp ${totalAfterDiscount.toLocaleString('id-ID')}`;
+    document.getElementById('cartTotal').setAttribute('data-total', totalAfterDiscount);
+  }
+
+  function removeFromCart(index) {
+    cart.splice(index, 1);
+    localStorage.setItem('fitsaCart', JSON.stringify(cart));
+    updateCartCount();
+    renderCart();
+  }
+
+  // --- VOUCHER ---
+  function applyVoucher() {
+    const code = document.getElementById('voucherCode').value.toUpperCase();
+    if(code === 'DISKON10') {
+      discountPercentage = 0.1; 
+      alert('Voucher DISKON10 berhasil digunakan! Anda mendapat potongan 10%.');
+    } else {
+      discountPercentage = 0;
+      alert('Kode voucher tidak valid atau sudah kadaluarsa.');
+    }
+    renderCart();
+  }
+
+  // --- GPS MAPS PELANGGAN ---
+  function getLocation() {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(showPosition, function(error){
+        alert("Gagal mendapatkan lokasi. Pastikan izin GPS aktif di browser Anda.");
+      });
+    } else {
+      alert("Browser Anda tidak mendukung Geolocation.");
+    }
+  }
+
+  function showPosition(position) {
+    let lat = position.coords.latitude;
+    let lon = position.coords.longitude;
+    
+    let mapUrl = `https://maps.google.com/maps?q=${lat},${lon}&z=15&output=embed`;
+    document.getElementById('mapFrame').src = mapUrl;
+    document.getElementById('mapFrame').style.display = 'block';
+
+    document.getElementById('custAddress').value = `[Koordinat Titik GPS: ${lat}, ${lon}]\nSertakan Patokan Bangunan/Rumah: `;
+  }
+
+  // --- QRIS TOGGLE ---
+  function toggleQRIS() {
+    const method = document.getElementById('paymentMethod').value;
+    const qrisBox = document.getElementById('qrisBox');
+    if(method === 'QRIS') {
+      qrisBox.style.display = 'block';
+    } else {
+      qrisBox.style.display = 'none';
+    }
+  }
+
+  // --- CHECKOUT KE WHATSAPP & TRACKING ---
+  function processCheckout() {
+    if(cart.length === 0) { alert('Keranjang belanja masih kosong!'); return; }
+    
+    let name = document.getElementById('custName').value;
+    let wa = document.getElementById('custWa').value;
+    let address = document.getElementById('custAddress').value;
+    let payment = document.getElementById('paymentMethod').value;
+
+    if(!name || !wa || !address) {
+      alert('Mohon lengkapi form Nama, WhatsApp, dan Alamat Anda!');
+      return;
+    }
+
+    let finalTotal = document.getElementById('cartTotal').getAttribute('data-total');
+    let orderDetails = '';
+    cart.forEach((item, i) => {
+      orderDetails += `${i+1}. ${item.name} (Ukuran: ${item.size}) - Rp ${item.price.toLocaleString('id-ID')}%0A`;
+    });
+
+    let pesanWA = `*ORDER BARU FITSA BUTIK*%0A%0A`;
+    pesanWA += `*Nama Penerima:* ${name}%0A`;
+    pesanWA += `*No. WA:* ${wa}%0A`;
+    pesanWA += `*Alamat Pengiriman:* %0A${address}%0A%0A`;
+    pesanWA += `*DETAIL PESANAN:*%0A${orderDetails}%0A`;
+    if(discountPercentage > 0) pesanWA += `*(Menggunakan Voucher DISKON10)*%0A`;
+    pesanWA += `*TOTAL BAYAR:* Rp ${Number(finalTotal).toLocaleString('id-ID')}%0A`;
+    pesanWA += `*Metode Bayar:* ${payment}%0A%0A`;
+    pesanWA += `Halo admin, saya ingin memesan produk di atas. Mohon konfirmasi proses selanjutnya. Terima kasih.`;
+
+    closeModal('cartModal');
+    document.getElementById('trackingModal').style.display = 'flex';
+
+    cart = [];
+    localStorage.removeItem('fitsaCart');
+    discountPercentage = 0;
+    updateCartCount();
+
+    const nomorAdmin = "6282299384745"; 
+    
+    setTimeout(() => {
+      window.open(`https://wa.me/${nomorAdmin}?text=${pesanWA}`, '_blank');
+    }, 1500); 
+  }
+
+  // --- UTILITIES ---
+  function closeModal(id) {
+    document.getElementById(id).style.display = 'none';
+  }
+  
+  function resetApp() {
+    document.getElementById('custName').value = '';
+    document.getElementById('custWa').value = '';
+    document.getElementById('custAddress').value = '';
+    document.getElementById('mapFrame').style.display = 'none';
+    document.getElementById('qrisBox').style.display = 'none';
+  }
+
+  init();
+</script>
+
+</body>
+</html>
